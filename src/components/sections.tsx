@@ -158,8 +158,8 @@ export function PracticeApp() {
   ];
   return (
     <Section id="app" labelledBy="app-title" className="overflow-hidden bg-white">
-      <div className="grid gap-14 md:grid-cols-12 md:items-center">
-        <div className="md:col-span-5">
+      <div className="grid grid-cols-1 gap-10 min-w-0 md:grid-cols-12 md:items-center">
+        <div className="w-full min-w-0 md:col-span-5">
           <h2 id="app-title" className="text-h2">Practise between classes</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
             {site.practiceApp.name} is a free practice app for students. Timed shadow sessions, a move book and
@@ -167,9 +167,9 @@ export function PracticeApp() {
           </p>
           <Button asChild variant="line" size="lg" className="mt-8 h-13 px-7"><a href={site.practiceApp.url}>Open {site.practiceApp.name}</a></Button>
         </div>
-        <div className="flex gap-4 md:col-span-6 md:col-start-7 md:justify-end">
+        <div className="flex w-full min-w-0 flex-col items-center gap-4 md:col-span-6 md:col-start-7 md:flex-row md:justify-end">
           {shots.map((s, i) => (
-            <div key={s.alt} className={`aspect-[9/16.6] w-1/2 max-w-56 shrink-0 overflow-hidden rounded-[1.6rem] border-[6px] border-ink bg-ink ${i ? "mt-12" : ""}`}>
+            <div key={s.alt} className={`aspect-[9/16.6] w-full max-w-56 shrink-0 overflow-hidden rounded-[1.6rem] border-[6px] border-ink bg-ink ${i ? "mt-0 md:mt-12" : ""}`}>
               <Image src={s.src} alt={s.alt} sizes="(min-width: 768px) 224px, 45vw" className="h-full w-full rounded-[1.1rem] object-cover object-top" placeholder="blur" />
             </div>
           ))}

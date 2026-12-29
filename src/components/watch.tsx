@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Dialog } from "radix-ui";
 import { X, Play } from "lucide-react";
-import { videos, asset, site, type Video } from "@/content/site";
+import { videos, asset, type Video } from "@/content/site";
 
 function embedSrc(v: Video) {
   if (v.kind === "youtube") return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`;
@@ -44,7 +44,8 @@ export function Watch() {
   return (
     <section id="watch" aria-labelledby="watch-title" className="dark bg-ink py-20 text-white sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id="watch-title" className="text-h2 mb-10">Watch {site.instructor}</h2>
+        <h2 id="watch-title" className="text-h2 mb-4">Watch</h2>
+        <p className="mb-10 max-w-2xl text-lg text-white/70">Bboy battles, locomotion flows and clips from the scene. Click a tile to play.</p>
         <div className="grid gap-3 md:auto-rows-[minmax(0,1fr)] md:grid-cols-3">
           {list.map((item, i) => <Tile key={i} v={item} i={i} onOpen={() => setOpen(i)} />)}
         </div>

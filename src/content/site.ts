@@ -33,7 +33,7 @@ export const site = {
 
   practiceApp: {
     name: "Shadow Cypher",
-    url: "https://jamieparknz.github.io/shadow-cypher-app/",
+    url: "https://jamieparknz.github.io/shadow-cypher-app/scene",
   },
 } as const;
 
@@ -97,9 +97,9 @@ export const heroVideo: { src: string; poster: string } | null = null;
 // e.g. { src: "/video/hero.mp4", poster: "/video/hero.jpg" }
 
 export const videos: Video[] = [
-  // { kind: "file", src: "/video/reel-1.mp4", poster: "/video/reel-1.jpg", title: "Toprock in the cypher" },
-  // { kind: "youtube", id: "dQw4w9WgXcQ", title: "Battle round" },
-  // { kind: "instagram", url: "https://www.instagram.com/reel/XXXXXXXX/", title: "Footwork drill", poster: "/video/ig-1.jpg" },
+  { kind: "youtube", id: "YI1msIkzd2U", title: "Bboy Richmond: Lokomotion" },
+  { kind: "youtube", id: "YKswwc-_1Go", title: "Lokomotion 2 vs Infinite Style: Tequila Throwdown finals" },
+  { kind: "youtube", id: "McQHv-f1upU", title: "Locomotion Flow (Fun Combo)" },
 ];
 
 /** Photo of Jamie for the "Meet Jamie" section, e.g. "/photos/jamie.jpg". null shows a drawn figure instead. */

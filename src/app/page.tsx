@@ -10,13 +10,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Watch />
       <Learn />
       <ClassesBlock />
       <AboutJamie />
       <BringAndSafety />
-      <PracticeApp />
       <RegisterSection />
+      <PracticeApp />
+      <Watch />
       <Section id="faq" labelledBy="faq-title">
         <SectionHead id="faq-title" title="FAQ" lede={<>The common ones. <Link href="/faq/" className="underline underline-offset-4">See all questions</Link>.</>} />
         <FaqList limit={5} />

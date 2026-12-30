@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Loader2 } from "lucide-react";
-import { site, groups, isPlaceholder } from "@/content/site";
+import { site, groups, datesConfirmed, facebookUrl, formConnected } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -20,6 +20,7 @@ const schema = z.object({
   experience: z.string().min(1, "Choose an experience level"),
   message: z.string().max(800, "Keep it under 800 characters").optional(),
   consent: z.boolean().refine((v) => v, "Tick this box so we can contact you"),
+  _gotcha: z.string().optional(), // hidden field: people never see it, spam bots fill it in and Formspree drops them
 });
 type Values = z.infer<typeof schema>;
 
@@ -27,19 +28,15 @@ export function RegisterForm() {
   const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
   const form = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", group: "", experience: "", message: "", consent: false },
+    defaultValues: { name: "", email: "", group: "", experience: "", message: "", consent: false, _gotcha: "" },
   });
 
   async function onSubmit(values: Values) {
-    if (isPlaceholder(site.formEndpoint)) {
-      setStatus("error");
-      return;
-    }
     try {
       const res = await fetch(site.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, _subject: `${site.brand}: new sign up, ${values.group}` }),
       });
       setStatus(res.ok ? "sent" : "error");
       if (res.ok) form.reset();
@@ -48,11 +45,27 @@ export function RegisterForm() {
     }
   }
 
+  // No destination yet: offer a way that works instead of a form that can't send.
+  if (!formConnected) {
+    return (
+      <div className="border-l-4 border-signal py-2 pl-6">
+        <p className="text-lg leading-relaxed">
+          Message us on Facebook with your first name and the group you&apos;re interested in, and {site.instructor} will reply with the first dates.
+        </p>
+        {facebookUrl && (
+          <Button asChild variant="tape" size="lg" className="mt-6 h-13 w-full sm:w-auto sm:px-8">
+            <a href={facebookUrl}>Message us on Facebook</a>
+          </Button>
+        )}
+      </div>
+    );
+  }
+
   if (status === "sent") {
     return (
       <div role="status" className="border-l-4 border-signal pl-6 py-2">
         <p className="text-h2">You&apos;re on the list</p>
-        <p className="mt-3 text-muted-foreground">{site.instructor} will email you when times and the venue are confirmed.</p>
+        <p className="mt-3 text-muted-foreground">{datesConfirmed ? `${site.instructor} will email you to confirm your class.` : `${site.instructor} will email you when times and the venue are confirmed.`}</p>
       </div>
     );
   }
@@ -104,9 +117,9 @@ export function RegisterForm() {
         </div>
         <FormField control={form.control} name="message" render={({ field }) => (
           <FormItem>
-            <FormLabel>Anything we should know? <span className="font-normal text-muted-foreground">(optional)</span></FormLabel>
+            <FormLabel>Any questions? <span className="font-normal text-muted-foreground">(optional)</span></FormLabel>
             <FormControl><Textarea rows={4} {...field} /></FormControl>
-            <FormDescription>Injuries, medical needs or questions. Please don&apos;t share a child&apos;s surname.</FormDescription>
+            <FormDescription>Please leave out health details and children&apos;s surnames. {site.instructor} will ask about injuries in person.</FormDescription>
             <FormMessage />
           </FormItem>
         )} />
@@ -119,18 +132,18 @@ export function RegisterForm() {
             </div>
           </FormItem>
         )} />
+        <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" {...form.register("_gotcha")} />
         {status === "error" && (
           <p role="alert" className="border-l-4 border-destructive p-4 text-sm text-destructive">
-            {isPlaceholder(site.formEndpoint)
-              ? "Registrations open soon. The form isn't connected yet, so nothing was sent."
-              : "That didn't send. Check your connection and try again."}
+            That didn&apos;t send. Check your connection and try again
+            {facebookUrl && <>, or <a href={facebookUrl} className="underline underline-offset-4">message us on Facebook</a></>}.
           </p>
         )}
         <Button type="submit" variant="tape" size="lg" disabled={form.formState.isSubmitting} className="h-13 w-full sm:w-auto sm:justify-self-start sm:px-8">
           {form.formState.isSubmitting && <Loader2 className="size-4 animate-spin" aria-hidden />}
-          Book my free class
+          {datesConfirmed ? "Book my free class" : "Send me the dates"}
         </Button>
-        <p className="text-xs text-muted-foreground">Your details are only used to contact you about classes.</p>
+        <p className="text-xs text-muted-foreground">Your details go to {site.instructor} through Formspree, a form service that also stores a copy. They are only used to contact you about classes.</p>
       </form>
     </Form>
   );

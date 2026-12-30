@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, isPlaceholder } from "@/content/site";
+import { site, bookLabel, facebookUrl, isPlaceholder } from "@/content/site";
 
 export function SiteFooter() {
   const ig = !isPlaceholder(site.instagram);
@@ -10,13 +10,14 @@ export function SiteFooter() {
           Weekend breaking classes on the {site.area}, taught by {site.instructor}. Serving {site.suburbsServed.slice(0, -1).join(", ")} and {site.suburbsServed.at(-1)}.
         </p>
         <nav aria-label="Footer" className="flex flex-col gap-2 md:col-span-3 md:col-start-7">
-          <Link href="/classes/" className="hover:underline">Timetable and prices</Link>
+          <Link href="/classes/" className="hover:underline">Classes and prices</Link>
           <Link href="/faq/" className="hover:underline">FAQ</Link>
-          <Link href="/#register" className="hover:underline">Book a free class</Link>
+          <Link href="/#register" className="hover:underline">{bookLabel}</Link>
           <a href={site.practiceApp.url} className="hover:underline">{site.practiceApp.name} practice app</a>
         </nav>
-        <div className="md:col-span-3">
-          {ig ? <a href={`https://instagram.com/${site.instagram}`} className="hover:underline">Instagram @{site.instagram}</a> : <span className="text-white/60">Instagram coming soon</span>}
+        <div className="flex flex-col gap-2 md:col-span-3">
+          {facebookUrl && <a href={facebookUrl} className="hover:underline">Facebook</a>}
+          {ig && <a href={`https://instagram.com/${site.instagram}`} className="hover:underline">Instagram @{site.instagram}</a>}
         </div>
       </div>
       <p aria-hidden className="text-display mx-auto max-w-7xl px-4 pt-6 text-[clamp(4rem,17vw,15.5rem)] leading-[0.78] text-white sm:px-6">{site.brand}</p>

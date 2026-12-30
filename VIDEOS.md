@@ -1,14 +1,14 @@
 # Adding Jamie's videos
 
 The site looks finished with no video. Add clips and two things light up:
-the **hero** turns into a full-bleed video, and a **Watch Jamie** reel (up to 6 tiles, opens in a lightbox) appears under it. Everything is set in `src/content/site.ts`.
+the **hero** turns into a full-bleed video, and a video reel (up to 6 tiles, opens in a lightbox) appears near the end of the home page. It is headed "From the scene" while the clips show other dancers; change the heading and intro in `src/components/watch.tsx` and move `<Watch />` back under the hero in `src/app/page.tsx` once the clips are Jamie's own. Everything is set in `src/content/site.ts`.
 
 ## Current reel (29 Dec 2026)
 - `Bboy Richmond: Lokomotion` — `YI1msIkzd2U` (channel: ogtecz)
 - `Lokomotion 2 vs Infinite Style: Tequila Throwdown finals` — `YKswwc-_1Go` (channel: Hopskotch Dance TV)
 - `Locomotion Flow (Fun Combo)` — `McQHv-f1upU` (channel: Aaron Griffiths)
 
-These are reference clips, not confirmed Jamie videos. Replace the three IDs in `src/content/site.ts` with Jamie's own when they are available.
+These are reference clips, not confirmed Jamie videos. Each one shows a `credit` line. Replace the three IDs in `src/content/site.ts` with Jamie's own when they are available.
 
 ## 1. Hero video (one clip)
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, groups, pricing, isPlaceholder, jamiePhoto, asset } from "@/content/site";
+import { site, groups, pricing, isPlaceholder, jamiePhoto, asset, bookLabel, datesConfirmed } from "@/content/site";
 import { Section, SectionHead } from "@/components/section";
 import { Tbc } from "@/components/tbc";
 import { Button } from "@/components/ui/button";
@@ -38,17 +38,22 @@ export function Learn() {
   );
 }
 
+/** The time column only appears once at least one group has a real time. */
+const hasTimes = groups.some((g) => !isPlaceholder(g.time));
+
 export function Timetable() {
   return (
     <div>
-      <p className="mb-4 max-w-xl text-lg text-white/75">
-        <Tbc value={site.dayTime} label="Day TBC" /> at <Tbc value={site.venue} label="venue TBC" />, {site.area}. Term dates <Tbc value={site.termDates} />.
-      </p>
+      {datesConfirmed && (
+        <p className="mb-4 max-w-xl text-lg text-white/75">
+          {site.dayTime} at {site.venue}, {site.area}.{!isPlaceholder(site.termDates) && ` Term dates ${site.termDates}.`}
+        </p>
+      )}
       <table className="w-full border-collapse text-left">
-        <caption className="sr-only">Class times by group</caption>
+        <caption className="sr-only">{hasTimes ? "Class times by group" : "Class groups"}</caption>
         <thead>
           <tr className="border-y border-white/25 text-sm text-white/60">
-            <th scope="col" className="py-3 pr-4 font-medium">Time</th>
+            {hasTimes && <th scope="col" className="py-3 pr-4 font-medium">Time</th>}
             <th scope="col" className="py-3 pr-4 font-medium">Group</th>
             <th scope="col" className="hidden py-3 font-medium md:table-cell">What we focus on</th>
           </tr>
@@ -56,7 +61,7 @@ export function Timetable() {
         <tbody>
           {groups.map((g) => (
             <tr key={g.id} className="border-b border-white/25 align-top">
-              <td className="w-28 py-6 pr-4 font-display text-4xl font-extrabold sm:w-40 sm:text-5xl"><Tbc value={g.time} /></td>
+              {hasTimes && <td className="w-28 py-6 pr-4 font-display text-4xl font-extrabold sm:w-40 sm:text-5xl"><Tbc value={g.time} /></td>}
               <th scope="row" className="py-6 pr-4 font-normal">
                 <span className="block font-display text-4xl font-extrabold uppercase leading-none sm:text-5xl">{g.name}</span>
                 <span className="mt-2 block text-base text-white/70 md:hidden">{g.focus}</span>
@@ -72,20 +77,22 @@ export function Timetable() {
 }
 
 export function Pricing() {
+  const known = pricing.filter((p) => !isPlaceholder(p.price));
   return (
     <div>
       <h3 className="font-display text-3xl font-extrabold uppercase">Prices</h3>
       <dl className="mt-4 border-t border-white/25">
-        {pricing.map((p) => (
+        {known.map((p) => (
           <div key={p.id} className="grid grid-cols-[1fr_auto] gap-x-6 border-b border-white/25 py-5">
             <dt className="text-lg font-medium">{p.name}<span className="mt-1 block text-sm font-normal text-white/60">{p.note}</span></dt>
             <dd className="text-right">
-              <span className="font-display text-5xl font-black leading-none">{isPlaceholder(p.price) ? <Tbc value={p.price} className="text-2xl" /> : p.price}</span>
+              <span className="font-display text-5xl font-black leading-none">{p.price}</span>
               {p.unit && <span className="block text-sm text-white/60">{p.unit}</span>}
             </dd>
           </div>
         ))}
       </dl>
+      {known.length < pricing.length && <p className="mt-4 text-sm text-white/60">Casual and term prices will be listed with the first dates.</p>}
     </div>
   );
 }
@@ -95,14 +102,14 @@ export function ClassesBlock({ headingLevel = "h2" }: { headingLevel?: "h1" | "h
   return (
     <Section id="classes" dark labelledBy="classes-title" className="grain">
       <div className="mb-12 grid gap-6 md:grid-cols-12">
-        <H id="classes-title" className="text-h2 md:col-span-8">Weekend<br />timetable</H>
-        <p className="max-w-sm text-lg leading-relaxed text-white/70 md:col-span-4 md:self-end">Small groups split by age. Total beginners welcome in every group. Times and venue are being locked in now.</p>
+        <H id="classes-title" className="text-h2 md:col-span-8">Weekend<br />{hasTimes ? "timetable" : "classes"}</H>
+        <p className="max-w-sm text-lg leading-relaxed text-white/70 md:col-span-4 md:self-end">Small groups split by age. Total beginners welcome in every group.{!datesConfirmed && " Times and venue are being locked in now."}</p>
       </div>
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-8"><Timetable /></div>
         <div className="lg:col-span-4">
           <Pricing />
-          <Button asChild variant="tape" size="lg" className="mt-8 h-13 w-full px-7"><Link href="/#register">Book a free class</Link></Button>
+          <Button asChild variant="tape" size="lg" className="mt-8 h-13 w-full px-7"><Link href="/#register">{bookLabel}</Link></Button>
         </div>
       </div>
     </Section>
@@ -200,12 +207,6 @@ export function AboutJamie() {
             {!isPlaceholder(site.bio) && <p>{site.bio}</p>}
             <p>My classes are about safe progressions, confidence, music and respect for hip hop culture. You don&apos;t need to be fit or flexible to start. You need to turn up.</p>
           </div>
-          {(!years || !crew) && (
-            <dl className="mt-10 grid grid-cols-2 border-t-2 border-ink text-base">
-              <div className="border-b border-line py-3"><dt className="text-sm text-muted-foreground">Years breaking</dt><dd className="mt-1 font-medium"><Tbc value={site.years} /></dd></div>
-              <div className="border-b border-line py-3"><dt className="text-sm text-muted-foreground">Crew</dt><dd className="mt-1 font-medium"><Tbc value={site.crew} /></dd></div>
-            </dl>
-          )}
         </div>
       </div>
     </Section>
@@ -216,7 +217,7 @@ export function CtaBand() {
   return (
     <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-6">
       <p className="text-lg">Still have a question?</p>
-      <Button asChild variant="line" size="lg" className="h-12"><Link href="/#register">Ask when you register</Link></Button>
+      <Button asChild variant="line" size="lg" className="h-12"><Link href="/#register">Get in touch</Link></Button>
     </div>
   );
 }

@@ -27,7 +27,7 @@ function Tile({ v, i, onOpen }: { v: Video; i: number; onOpen: () => void }) {
         <img src={asset(poster)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : null}
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16 text-white">
-        <span className="font-medium">{v.title}</span>
+        <span className="font-medium">{v.title}{v.credit && <span className="block text-sm font-normal text-white/80">{v.credit}</span>}</span>
         <span className="grid size-11 shrink-0 place-items-center bg-signal transition-transform group-hover:scale-110"><Play className="size-4 fill-current" aria-hidden /></span>
       </span>
       <span className="sr-only">Play video</span>
@@ -35,7 +35,7 @@ function Tile({ v, i, onOpen }: { v: Video; i: number; onOpen: () => void }) {
   );
 }
 
-/** "Watch Jamie" reel. Renders nothing until site.ts has at least one video. */
+/** Video reel. Renders nothing until site.ts has at least one video. */
 export function Watch() {
   const [open, setOpen] = useState<number | null>(null);
   if (videos.length === 0) return null;
@@ -44,8 +44,8 @@ export function Watch() {
   return (
     <section id="watch" aria-labelledby="watch-title" className="dark bg-ink py-20 text-white sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id="watch-title" className="text-h2 mb-4">Watch</h2>
-        <p className="mb-10 max-w-2xl text-lg text-white/70">Bboy battles, locomotion flows and clips from the scene. Click a tile to play.</p>
+        <h2 id="watch-title" className="text-h2 mb-4">From the scene</h2>
+        <p className="mb-10 max-w-2xl text-lg text-white/70">Clips of other dancers, to show where the basics can lead. Tap one to play.</p>
         <div className="grid gap-3 md:auto-rows-[minmax(0,1fr)] md:grid-cols-3">
           {list.map((item, i) => <Tile key={i} v={item} i={i} onOpen={() => setOpen(i)} />)}
         </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
-import { site } from "@/content/site";
+import { site, bookLabel } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -26,7 +26,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Button asChild variant="tape" size="lg" className="ml-3 h-10 px-5 text-sm">
-            <Link href="/#register">Book a free class</Link>
+            <Link href="/#register">{bookLabel}</Link>
           </Button>
         </nav>
         <Sheet>
@@ -47,7 +47,7 @@ export function SiteHeader() {
               ))}
               <SheetClose asChild>
                 <Button asChild variant="tape" size="lg" className="mt-6 h-13">
-                  <Link href="/#register">Book a free class</Link>
+                  <Link href="/#register">{bookLabel}</Link>
                 </Button>
               </SheetClose>
             </nav>

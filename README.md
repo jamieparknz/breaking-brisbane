@@ -8,7 +8,8 @@ Fonts: Big Shoulders (headlines) + Geist (everything else). Palette: ink `#0a0a0
 
 ## Fill in the placeholders
 
-Every fact lives in **`src/content/site.ts`**. Any value still in `[SQUARE_BRACKETS]` shows on the site as a dashed "TBC" chip.
+Every fact lives in **`src/content/site.ts`**. Any value still in `[SQUARE_BRACKETS]` is left off the page until it is real, so visitors never see a row of "TBC". Once some class times are filled in, a group without one shows a small "TBC" chip.
+While the day or venue is missing, every main button reads "Get first class dates". Fill in both and it changes to "Book a free class".
 Replace the whole string, brackets included.
 
 | Key | What to put | Shown in |
@@ -20,11 +21,12 @@ Replace the whole string, brackets included.
 | `venueAddress` `[VENUE_ADDRESS]` | Street address | (reserved, add to timetable/JSON-LD when known) |
 | `dayTime` `[DAY_TIME]` | e.g. `"Saturday mornings"` | Hero, timetable |
 | `termDates` `[TERM_DATES]` | e.g. `"20 Jan to 21 Mar"` | Timetable |
-| `formEndpoint` `[FORM_ENDPOINT]` | Formspree URL (formspree.io, free plan) e.g. `https://formspree.io/f/abcd1234` | Register form. Until set, submitting shows "Registrations open soon" and sends nothing |
+| `formEndpoint` `[FORM_ENDPOINT]` | Formspree URL (formspree.io, free plan) e.g. `https://formspree.io/f/abcd1234` | Register form. Until set, the form is hidden and visitors get a "Message us on Facebook" button |
+| `facebook` | Page name after `facebook.com/` | Register section, footer, search data |
 | `instagram` `[INSTAGRAM]` | Handle without @ | Footer |
 | `groups[].time` `[TIME_KIDS_6_10]` `[TIME_KIDS_11_15]` `[TIME_ADULTS]` | e.g. `"9:00am"` | Timetable |
 | `groups[].cap` `[CAP]` | Class size cap (not shown yet) | reserved |
-| `pricing` `[PRICE_CASUAL]` `[PRICE_TERM]` | e.g. `"$18"`, `"$140"` | Pricing cards. Term note mentions term length/sibling discount "to be confirmed": edit the `note` text |
+| `pricing` `[PRICE_CASUAL]` `[PRICE_TERM]` | e.g. `"$18"`, `"$140"` | Price list, hidden until filled. Term note mentions term length/sibling discount "to be confirmed": edit the `note` text |
 | `blueCardHeld` / `insuranceInPlace` / `firstAidCurrent` | Set `true` only once actually held | Safety section |
 | `brand` | Working name "Breaking Brisbane"; change once the business name is registered | Header, footer, metadata |
 

@@ -24,6 +24,7 @@ export const site = {
 
   // Contact
   formEndpoint: "[FORM_ENDPOINT]", // Formspree URL, e.g. https://formspree.io/f/abcdwxyz
+  facebook: "bboybeginners", // page name as it appears after facebook.com/
   instagram: "[INSTAGRAM]", // handle without @, e.g. breakingbrisbane
 
   // Compliance: set to true only once actually held
@@ -89,17 +90,17 @@ export const pricing = [
  * Paths are relative to /public, e.g. "/video/hero.mp4".
  */
 export type Video =
-  | { kind: "file"; src: string; poster: string; title: string }
-  | { kind: "youtube"; id: string; title: string; poster?: string }
-  | { kind: "instagram"; url: string; title: string; poster?: string };
+  | { kind: "file"; src: string; poster: string; title: string; credit?: string }
+  | { kind: "youtube"; id: string; title: string; poster?: string; credit?: string }
+  | { kind: "instagram"; url: string; title: string; poster?: string; credit?: string };
 
 export const heroVideo: { src: string; poster: string } | null = null;
 // e.g. { src: "/video/hero.mp4", poster: "/video/hero.jpg" }
 
 export const videos: Video[] = [
-  { kind: "youtube", id: "YI1msIkzd2U", title: "Bboy Richmond: Lokomotion" },
-  { kind: "youtube", id: "YKswwc-_1Go", title: "Lokomotion 2 vs Infinite Style: Tequila Throwdown finals" },
-  { kind: "youtube", id: "McQHv-f1upU", title: "Locomotion Flow (Fun Combo)" },
+  { kind: "youtube", id: "YI1msIkzd2U", title: "Bboy Richmond: Lokomotion", credit: "ogtecz on YouTube" },
+  { kind: "youtube", id: "YKswwc-_1Go", title: "Lokomotion 2 vs Infinite Style: Tequila Throwdown finals", credit: "Hopskotch Dance TV on YouTube" },
+  { kind: "youtube", id: "McQHv-f1upU", title: "Locomotion Flow (Fun Combo)", credit: "Aaron Griffiths on YouTube" },
 ];
 
 /** Photo of Jamie for the "Meet Jamie" section, e.g. "/photos/jamie.jpg". null shows a drawn figure instead. */
@@ -109,3 +110,14 @@ export const jamiePhoto: string | null = null;
 export const asset = (path: string) => (path.startsWith("http") ? path : `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`);
 
 export const isPlaceholder = (v: string) => /^\[.*\]$/.test(v.trim()) || v.includes("[");
+
+/** True once the day and the venue are real. Until then the site asks people to register for the first dates. */
+export const datesConfirmed = !isPlaceholder(site.dayTime) && !isPlaceholder(site.venue);
+
+/** True once the form has somewhere to send sign ups. Until then the site points people to Facebook, never to a form that fails. */
+export const formConnected = !isPlaceholder(site.formEndpoint);
+
+export const facebookUrl = isPlaceholder(site.facebook) ? null : `https://www.facebook.com/${site.facebook}/`;
+
+/** One label for every main button, so the promise always matches what can be booked today. */
+export const bookLabel = datesConfirmed ? "Book a free class" : "Get first class dates";

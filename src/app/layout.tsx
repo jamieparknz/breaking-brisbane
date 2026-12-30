@@ -9,15 +9,18 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
 const shoulders = Big_Shoulders({ variable: "--font-shoulders", weight: ["800", "900"], subsets: ["latin"], display: "swap" });
 
-const description = "Weekend breaking classes for beginners on Brisbane's north side. Toprock, footwork, freezes, power basics and cypher culture with Jamie.";
+const description = "Weekend breaking (breakdance) classes for beginners on Brisbane's north side. Toprock, footwork, freezes, power basics and cypher culture with Jamie.";
+
+// Full address on purpose: with a base path, the generated image route came out as /breaking-brisbane/breaking-brisbane/ and never loaded.
+const shareImage = { url: `${site.url}/og.png`, width: 1200, height: 630, alt: "Learn to break. Weekend breaking classes, Brisbane north side." };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url + "/"),
-  title: { default: `${site.brand} | Weekend breaking classes, Brisbane north`, template: `%s | ${site.brand}` },
+  title: { default: `Breaking and breakdance classes, Brisbane north | ${site.brand}`, template: `%s | ${site.brand}` },
   description,
   keywords: ["breaking classes Brisbane", "breakdance classes Brisbane", "kids breakdance Brisbane north", "Zillmere", "Everton Park"],
-  openGraph: { type: "website", locale: "en_AU", siteName: site.brand, title: `${site.brand}: Learn to break`, description, url: "./" },
-  twitter: { card: "summary_large_image", title: `${site.brand}: Learn to break`, description },
+  openGraph: { type: "website", locale: "en_AU", siteName: site.brand, title: `${site.brand}: Learn to break`, description, url: "./", images: [shareImage] },
+  twitter: { card: "summary_large_image", title: `${site.brand}: Learn to break`, description, images: [shareImage] },
   alternates: { canonical: "./" },
 };
 
